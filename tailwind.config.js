@@ -1,0 +1,11 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: ["./app/**/*.{js,jsx}", "./components/**/*.{js,jsx}"],
+  theme: { extend: {
+    colors: { accent: '#2E6F5E', 'light-primary': '#42240D', 'light-on-primary': '#FFFFFF', 'light-primary-container': '#5C3A21', 'light-on-primary-container': '#D4A484', 'light-secondary': '#276958', 'light-on-secondary': '#FFFFFF', 'light-secondary-container': '#AEF0DA', 'light-on-secondary-container': '#2E6F5E', 'light-tertiary': '#003236', 'light-surface': '#FBF9F6', 'light-surface-container-lowest': '#FFFFFF', 'light-surface-container-low': '#F5F3F0', 'light-surface-container': '#EFEEEB', 'light-surface-container-high': '#EAE8E5', 'light-surface-container-highest': '#E4E2DF', 'light-on-surface': '#1B1C1A', 'light-on-surface-variant': '#50443D', 'light-outline': '#82746C', 'light-outline-variant': '#D4C3B9' },
+    borderRadius: { sm: '4px', DEFAULT: '8px', md: '12px', lg: '16px', full: '9999px' },
+    spacing: { 'gutter-xs': '4px', 'gutter-sm': '8px', 'gutter-md': '16px', 'gutter-lg': '24px', 'gutter-xl': '32px', section: '64px', 'page-margin': '24px' },
+    fontFamily: { display: ['Outfit','sans-serif'], headline: ['Outfit','sans-serif'], title: ['Outfit','sans-serif'], body: ['Work Sans','sans-serif'], label: ['Work Sans','sans-serif'], mono: ['Space Mono','monospace'] },
+    fontSize: { 'display-lg': ['52px',{lineHeight:'58px',letterSpacing:'-1.2px',fontWeight:'600'}], 'display-lg-mobile':['32px',{lineHeight:'38px',letterSpacing:'-.6px',fontWeight:'600'}], 'headline-lg':['36px',{lineHeight:'42px',letterSpacing:'-.6px',fontWeight:'600'}], 'headline-lg-mobile':['26px',{lineHeight:'32px',letterSpacing:'-.4px',fontWeight:'600'}], 'headline-md':['24px',{lineHeight:'30px',letterSpacing:'-.3px',fontWeight:'600'}], 'title-lg':['20px',{lineHeight:'26px',fontWeight:'500'}], 'title-md':['16px',{lineHeight:'22px',fontWeight:'500'}], 'body-lg':['16px',{lineHeight:'24px'}], 'body-md':['14px',{lineHeight:'21px'}], 'body-sm':['12px',{lineHeight:'18px'}], 'label-lg':['14px',{lineHeight:'20px',fontWeight:'500'}], 'label-md':['12px',{lineHeight:'16px',fontWeight:'500'}], 'mono-sm':['11px',{lineHeight:'16px'}] }
+  } }, plugins: []
+};

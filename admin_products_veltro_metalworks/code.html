@@ -1,0 +1,352 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Products — Veltro Metalworks</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#2E6F5E',
+        'light-primary': '#42240D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#5C3A21',
+        'light-on-primary-container': '#D4A484',
+        'light-secondary': '#276958',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#AEF0DA',
+        'light-on-secondary-container': '#2E6F5E',
+        'light-tertiary': '#003236',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-surface': '#FBF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-container-highest': '#E4E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-on-surface-variant': '#50443D',
+        'light-outline': '#82746C',
+        'light-outline-variant': '#D4C3B9',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0ED',
+        'dark-primary': '#EFBC9B',
+        'dark-on-primary': '#482911',
+        'dark-primary-container': '#5C3A21',
+        'dark-on-primary-container': '#D4A484',
+        'dark-secondary': '#92D3BF',
+        'dark-on-secondary': '#00382C',
+        'dark-secondary-container': '#035141',
+        'dark-on-secondary-container': '#81C2AE',
+        'dark-tertiary': '#A4CED4',
+        'dark-on-tertiary': '#06363B',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-surface': '#131412',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#292A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DF',
+        'dark-on-surface-variant': '#D4C3B9',
+        'dark-outline': '#9D8E85',
+        'dark-outline-variant': '#50443D',
+        'dark-inverse-surface': '#E4E2DF',
+        'dark-inverse-on-surface': '#30312F',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Work Sans"', 'sans-serif'],
+        'label': ['"Work Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Admin Sidebar Shell -->
+    <aside class="w-full lg:w-64 lg:min-h-[1024px] border-b lg:border-b-0 lg:border-r border-light-outline-variant bg-light-surface-container-low flex flex-col justify-between p-gutter-lg shrink-0" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-md">V</span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Veltro Metalworks</span>
+            <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">ADMIN CONSOLE</span>
+          </div>
+        </a>
+
+        <nav aria-label="Admin Navigation" class="flex lg:flex-col gap-gutter-xs overflow-x-auto">
+          <a href="../admin-dashboard/AdminDashboard.html" class="inline-flex items-center gap-gutter-sm px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Overview</span>
+          </a>
+          <a href="../admin-products/AdminProducts.html" aria-current="page" class="inline-flex items-center gap-gutter-sm px-3.5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-lg">Products (10)</span>
+          </a>
+          <a href="../admin-orders/AdminOrders.html" class="inline-flex items-center gap-gutter-sm px-3.5 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg">Orders (2)</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-gutter-sm pt-gutter-lg border-t border-light-outline-variant">
+        <a href="../home/Home.html" class="inline-flex items-center gap-gutter-sm px-3.5 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-body-lg" aria-hidden="true">storefront</span>
+          <span data-design-text-token="label-md">View Storefront</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Admin Content -->
+    <main class="flex-1 min-w-0 p-gutter-md md:p-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Top Header -->
+      <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md pb-gutter-lg border-b border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Product Inventory</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Manage Item IDs, categories, MRP vs. offer prices, stock counts, and active status.</p>
+        </div>
+
+        <button type="button" onclick="toggleAddPanel()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-xs px-5 py-2.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Add Product</span>
+        </button>
+      </header>
+
+      <!-- Add Product Inline Form (Hidden by default) -->
+      <section id="add-product-panel" hidden class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg">
+        <div class="flex items-center justify-between mb-gutter-md">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">New Catalog Item</h2>
+          <button type="button" onclick="toggleAddPanel()" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface">Close</button>
+        </div>
+        <form onsubmit="addProduct(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <input id="new-id" type="text" required placeholder="Item ID (e.g. ITM011)" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-mono text-mono-sm">
+          <input id="new-name" type="text" required placeholder="Item Name" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md">
+          <select id="new-cat" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md">
+            <option value="Bracelet">Bracelet</option>
+            <option value="Chain">Chain</option>
+            <option value="Ring">Ring</option>
+          </select>
+          <input id="new-desc" type="text" required placeholder="Description" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md">
+          <input id="new-price" type="number" required placeholder="Price (₹)" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-mono text-mono-sm">
+          <input id="new-offer" type="number" required placeholder="Offer Price (₹)" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-mono text-mono-sm">
+          <input id="new-stock" type="number" required placeholder="Stock" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-mono text-mono-sm">
+          <button type="submit" class="rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md px-4 py-2 hover:bg-light-tertiary">Save Item</button>
+        </form>
+      </section>
+
+      <!-- Filter & Search Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" onclick="filterCat(&#39;All&#39;)" data-cat="All" class="prod-chip px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">All (10)</button>
+          <button type="button" onclick="filterCat(&#39;Bracelet&#39;)" data-cat="Bracelet" class="prod-chip px-4 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md">Bracelets (3)</button>
+          <button type="button" onclick="filterCat(&#39;Chain&#39;)" data-cat="Chain" class="prod-chip px-4 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md">Chains (3)</button>
+          <button type="button" onclick="filterCat(&#39;Ring&#39;)" data-cat="Ring" class="prod-chip px-4 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md">Rings (4)</button>
+        </div>
+
+        <label class="relative flex items-center">
+          <span aria-hidden="true" class="material-symbols-outlined absolute left-3 text-title-md text-light-on-surface-variant">search</span>
+          <input id="prod-search" type="search" oninput="renderTable()" placeholder="Filter by Item ID or Name..." class="w-64 rounded-full border border-light-outline-variant bg-light-surface-container-lowest pl-10 pr-4 py-1.5 font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+        </label>
+      </div>
+
+      <!-- Full Products Table -->
+      <section class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant bg-light-surface-container-low font-label text-label-md text-light-on-surface-variant">
+                <th class="py-3 px-4">Item ID</th>
+                <th class="py-3 px-4">Product</th>
+                <th class="py-3 px-4">Category</th>
+                <th class="py-3 px-4">Description</th>
+                <th class="py-3 px-4 text-right">Price</th>
+                <th class="py-3 px-4 text-right">Offer Price</th>
+                <th class="py-3 px-4 text-right">Stock</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4">Created Date</th>
+                <th class="py-3 px-4 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="products-tbody" class="divide-y divide-light-outline-variant font-body text-body-md">
+              <!-- Populated by script -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    const INITIAL_PRODUCTS = [
+      { id: 'ITM001', name: 'Azure cross Bracelet', category: 'Bracelet', desc: 'cobalt blue charm', price: 499, offer: 199, stock: 18, img: 'https://res.cloudinary.com/t8kzckg2/image/upload/v1797413989/images_3.jpg', status: 'Active', date: '16-12-2026' },
+      { id: 'ITM002', name: 'Obsidian Croslink Bracelet', category: 'Bracelet', desc: 'Midnight Chrome Edition', price: 499, offer: 199, stock: 20, img: 'https://res.cloudinary.com/t8kzckg2/image/upload/v1797414030/jrvxr_512.webp', status: 'Active', date: '16-12-2026' },
+      { id: 'ITM003', name: 'Lunar Star Bracelet', category: 'Bracelet', desc: 'A little sparkle , a little stardust', price: 499, offer: 199, stock: 20, img: 'https://res.cloudinary.com/t8kzckg2/image/upload/v1797414064/images_4.jpg', status: 'Active', date: '16-12-2026' },
+      { id: 'ITM004', name: 'Figaro Chain', category: 'Chain', desc: 'Premium stainless steel silver Figaro link chain for men', price: 699, offer: 449, stock: 20, img: 'https://res.cloudinary.com/t8kzckg2/image/upload/v1797413129/exmW57Y_yxMXKLFJ6jreczBTkPRvMitHtpI2sQQaXerk4U2Liwvw6UQsln1WDAMi8tEypBBlg7HURYdLMquEoiBDAr1fBNmr3UBPrcjSYuLqkiubU04mjk2Y3kZNLsxn1MjEk6MXCrso6RdFyUNWxShZjIEf84AjYpJo33_cmZWGglcj-VkO_T3965JPHnfH.jpg', status: 'Active', date: '16-12-2026' },
+      { id: 'ITM005', name: 'Rope Chain', category: 'Chain', desc: 'Stylish twisted rope design stainless chain', price: 699, offer: 449, stock: 20, img: 'https://res.cloudinary.com/t8kzckg2/image/upload/v1797413067/wH2ojDXA5NPJrQhRIl4Wdp3g7byWysVmGDzp8-wuFlygqgcLA2_ApBIBN4QDymWeC5nUDcof5vZUxuS75D1W5Jkt8RJj9PfE0gJp46IDsep_WrUXZS4uo0CmoiapwnRylD0BfMQCNHAbR_HnQBxYwK3qweio7oV0H5nB_uLU-BXdAXyvRDWtSBdLAS2_346W.jpg', status: 'Active', date: '16-12-2026' },
+      { id: 'ITM006', name: 'Box Chain', category: 'Chain', desc: 'Modern square link stainless steel silver chain', price: 699, offer: 449, stock: 20, img: 'https://res.cloudinary.com/t8kzckg2/image/upload/v1797412887/ZwPobSZc4L8aBrzXefshJ2ibglSzCdFWFHZOKW-sEZh_22B1qjbEuzjfl7OAOsKSetdqYJ5DlnaPGOp3jSdUyOZV0WeuRInn6tQTU5r2JRCIL1HLW-d2PZAmbrtKCRkq7Q9v7FwjgkRzQjWtO6933T1GCS8bLJQEoZXrpBAoEt-AowwrKtSlKPaNQKrsrQzh.jpg', status: 'Active', date: '16-12-2026' },
+      { id: 'ITM007', name: 'Dual Tone Geometric Ring', category: 'Ring', desc: 'Modern black and silver stainless steel ring', price: 749, offer: 599, stock: 20, img: 'https://res.cloudinary.com/t8kzckg2/image/upload/v1797413208/v3bBA1fr149q0BkqTGvbDShB4BpOsVlID6Ai-KHIPGkSaa8n1ZzQql_OhSRUN1H7x6epdYCeZE4oH2B4tbiWoprzO_Lp-qpmvEDLwFPRc5J1qR9dph_byfZOTlCilUY6q7rw1J8shzyF8daEKWduEhEJZ5yf1Fz-UD3Y4QgqE_BVgT9UBxURisTIMMZ2JFru.jpg', status: 'Active', date: '16-12-2026' },
+      { id: 'ITM008', name: 'Black Face Signet Ring', category: 'Ring', desc: 'Silver ring with black face', price: 749, offer: 599, stock: 20, img: 'https://res.cloudinary.com/t8kzckg2/image/upload/v1797413250/KaWqa0eR6oZRyMvISukC1Spt64-24Ym4IseDduf_bMQS0ybmJWQ_Ie4EoynEIaJZrfJuMbHRtM6je-xRlUlO3Wrvywmuib92N0TMg79XkbxVUh91kPh9_e7dAa1Ngm3n2zfVhA3wKxjZ6SgnJUBhymtHQ2tBVJIL_y59OpN2MW2bhrk5gPLrJBuOMdKRtDqn.jpg', status: 'Active', date: '16-12-2026' },
+      { id: 'ITM009', name: 'Classic Round Signet Ring', category: 'Ring', desc: 'Minimal polished stainless steel ring', price: 749, offer: 599, stock: 20, img: 'https://res.cloudinary.com/t8kzckg2/image/upload/v1797413306/CQ00f6qhCtUJz5DRW1zVGYJqFIhGOnvzCanHwY5zY_MISg-XTMsJtFgSLK2BMMrS4bZ-o41_39asnpm1Tk-OZH--aTaAsz3PNr04DSdV5DtTZHyrOuYg1k6zdqTJzsKFNxE7ouRXODSIZUm1gHOX3K9SjHjVRXubEhcW0r45UmHkEF4GTp5k_TOio-qZPYqp.jpg', status: 'Active', date: '16-12-2026' },
+      { id: 'ITM010', name: 'Matte Square Ring', category: 'Ring', desc: 'Black and silver matte finish ring', price: 749, offer: 599, stock: 20, img: 'https://res.cloudinary.com/t8kzckg2/image/upload/v1797413338/m0oOsIre8DgEmWnwlWnxa-WZcp4CA4k6S5taRSeGN_k7_Rgfij4uujsSxNMC58sRCBI-7Pxf2fqHrA-1u-xb64aRVGN_RhfRxygNU6Gb5fXWKXKdwbY2cPw1_DjwMySqa3kadLPM_dq8p3hX_7fv5SvXsLtjL58X-srxS7DFzIpPhHdWDx7E5TnVME_ziE7n.jpg', status: 'Active', date: '16-12-2026' }
+    ];
+
+    let currentCat = 'All';
+    let products = [...INITIAL_PRODUCTS];
+
+    function toggleAddPanel() {
+      const panel = document.getElementById('add-product-panel');
+      panel.hidden = !panel.hidden;
+    }
+
+    function addProduct(e) {
+      e.preventDefault();
+      products.unshift({
+        id: document.getElementById('new-id').value.trim(),
+        name: document.getElementById('new-name').value.trim(),
+        category: document.getElementById('new-cat').value,
+        desc: document.getElementById('new-desc').value.trim(),
+        price: Number(document.getElementById('new-price').value),
+        offer: Number(document.getElementById('new-offer').value),
+        stock: Number(document.getElementById('new-stock').value),
+        img: INITIAL_PRODUCTS[0].img,
+        status: 'Active',
+        date: '17-12-2026'
+      });
+      e.target.reset();
+      toggleAddPanel();
+      renderTable();
+    }
+
+    function toggleStatus(id) {
+      const item = products.find(p => p.id === id);
+      if (item) {
+        item.status = item.status === 'Active' ? 'Paused' : 'Active';
+        renderTable();
+      }
+    }
+
+    function filterCat(cat) {
+      currentCat = cat;
+      document.querySelectorAll('.prod-chip').forEach(btn => {
+        const active = btn.dataset.cat === cat;
+        btn.className = active
+          ? 'prod-chip px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md'
+          : 'prod-chip px-4 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-md';
+      });
+      renderTable();
+    }
+
+    function renderTable() {
+      const q = (document.getElementById('prod-search').value || '').trim().toLowerCase();
+      const rows = products.filter(p => {
+        const catOk = currentCat === 'All' || p.category === currentCat;
+        const qOk = !q || p.id.toLowerCase().includes(q) || p.name.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+
+      document.getElementById('products-tbody').innerHTML = rows.map(p => `
+        <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface">${p.id}</td>
+          <td class="py-3 px-4">
+            <div class="flex items-center gap-gutter-sm">
+              <img src="${p.img}" alt="${p.name}" class="w-10 h-10 rounded object-cover border border-light-outline-variant shrink-0" />
+              <span class="font-title text-title-md text-light-on-surface">${p.name}</span>
+            </div>
+          </td>
+          <td class="py-3 px-4 text-light-on-surface-variant">${p.category}</td>
+          <td class="py-3 px-4 text-light-on-surface-variant max-w-xs">${p.desc}</td>
+          <td class="py-3 px-4 text-right font-mono text-mono-sm text-light-on-surface-variant line-through tabular-nums">₹${p.price}</td>
+          <td class="py-3 px-4 text-right font-mono text-mono-md text-light-on-surface font-medium tabular-nums">₹${p.offer}</td>
+          <td class="py-3 px-4 text-right font-mono text-mono-md tabular-nums">${p.stock}</td>
+          <td class="py-3 px-4">
+            <span class="inline-flex px-2.5 py-0.5 rounded-full font-label text-label-md ${p.status === 'Active' ? 'bg-light-secondary-container text-light-on-secondary-container' : 'bg-light-surface-container-high text-light-on-surface-variant'}">${p.status}</span>
+          </td>
+          <td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${p.date}</td>
+          <td class="py-3 px-4 text-right">
+            <button type="button" onclick="toggleStatus('${p.id}')" class="px-3 py-1 rounded-full border border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container">
+              ${p.status === 'Active' ? 'Pause' : 'Activate'}
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    renderTable();
+  </script>
+
+
+</body></html>

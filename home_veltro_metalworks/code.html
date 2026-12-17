@@ -1,0 +1,488 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — Veltro Metalworks</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#2E6F5E',
+        'light-primary': '#42240D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#5C3A21',
+        'light-on-primary-container': '#D4A484',
+        'light-secondary': '#276958',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#AEF0DA',
+        'light-on-secondary-container': '#2E6F5E',
+        'light-tertiary': '#003236',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-surface': '#FBF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-container-highest': '#E4E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-on-surface-variant': '#50443D',
+        'light-outline': '#82746C',
+        'light-outline-variant': '#D4C3B9',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0ED',
+        'dark-primary': '#EFBC9B',
+        'dark-on-primary': '#482911',
+        'dark-primary-container': '#5C3A21',
+        'dark-on-primary-container': '#D4A484',
+        'dark-secondary': '#92D3BF',
+        'dark-on-secondary': '#00382C',
+        'dark-secondary-container': '#035141',
+        'dark-on-secondary-container': '#81C2AE',
+        'dark-tertiary': '#A4CED4',
+        'dark-on-tertiary': '#06363B',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-surface': '#131412',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#292A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DF',
+        'dark-on-surface-variant': '#D4C3B9',
+        'dark-outline': '#9D8E85',
+        'dark-outline-variant': '#50443D',
+        'dark-inverse-surface': '#E4E2DF',
+        'dark-inverse-on-surface': '#30312F',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Outfit"', 'sans-serif'],
+        'body': ['"Work Sans"', 'sans-serif'],
+        'label': ['"Work Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Two-Tier Header -->
+    <div class="bg-light-primary text-light-on-primary">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-2 flex items-center justify-center text-center">
+        <p class="font-label text-label-md" data-design-text-token="label-md">Limited Drop Offer · Bracelets from ₹199 · Free Shipping Across India</p>
+      </div>
+    </div>
+
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-4 flex items-center justify-between gap-gutter-lg">
+        <a href="../home/Home.html" class="flex items-center gap-gutter-sm">
+          <span class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-title-md">V</span>
+          <span class="font-headline text-title-lg text-light-on-surface" data-design-text-token="title-lg">Veltro Metalworks</span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../home/Home.html" aria-current="page" class="font-label text-label-lg text-light-primary border-b-2 border-light-primary pb-1" data-design-text-token="label-lg">Home</a>
+          <a href="../product-list/ProductList.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change pb-1" data-design-text-token="label-lg">Shop All</a>
+          <a href="../cart/Cart.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change ease-state-change pb-1" data-design-text-token="label-lg">Cart</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../cart/Cart.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-4 py-2 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="label-lg">Cart</span>
+            <span id="nav-cart-count" class="px-2 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">3</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Asymmetric Split Hero -->
+      <section class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-7">
+            <div class="relative rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-low">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCgppBB6RdpTSDZ-JOIVhoR6JPyADe743CElEIoBTAdDTS_saKDyHFANFe9bkFOsfs1zge81veY00r086Wkz6SCsTlzY6nCpioUNPJ6SED32aXaBKyptUIr4xlzAYgVhhqjTa79Kv5Vy3TBLtPprOVFUb-OmzZS-UJO98THeBP9AfgyQXGuJwyNboD8BkKrIfyHw2AP8LWNBr4MxDP26HGxSMPnSeGwUYu5MTx8ZOtZCF2ndk2cuz4KxhUUVCdSO_82" alt="Stainless steel Figaro chain, black signet ring, and cobalt charm bracelet on warm linen" class="w-full aspect-[4/3] object-cover">
+              <div class="absolute bottom-4 left-4 right-4 sm:right-auto rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-4 py-3 flex items-center gap-gutter-md">
+                <div class="flex flex-col">
+                  <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">DROP 01 · IN STOCK</span>
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">10 Stainless Steel Essentials</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <span class="inline-flex self-start px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">Up to 60% Off Launch Pricing</span>
+              <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" data-design-text-token="display-lg">Everyday Steel, Built to Layer</h1>
+              <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose" data-design-text-token="body-lg">
+                316L stainless steel chains, signet rings, and charm bracelets engineered for daily wear—tarnish-resistant, crisp, and priced for everyday rotation.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <a href="../product-list/ProductList.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+                <span data-design-text-token="label-lg">Browse Collection</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <a href="../cart/Cart.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+                <span data-design-text-token="label-lg">View Cart</span>
+              </a>
+            </div>
+
+            <!-- Featured Offer Callout -->
+            <div class="rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <img src="https://res.cloudinary.com/t8kzckg2/image/upload/v1797413989/images_3.jpg" alt="Azure Cross Bracelet" class="w-16 h-16 rounded object-cover border border-light-outline-variant bg-light-surface-container-lowest">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">ITM001 · BESTSELLER</span>
+                  <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Azure Cross Bracelet</span>
+                  <div class="flex items-baseline gap-gutter-sm tabular-nums">
+                    <span class="font-title text-title-md text-light-secondary" data-design-text-token="title-md">₹199</span>
+                    <span class="font-body text-body-sm text-light-on-surface-variant line-through" data-design-text-token="body-sm">₹499</span>
+                  </div>
+                </div>
+              </div>
+              <button type="button" onclick="addToCart(&#39;ITM001&#39;, &#39;Azure Cross Bracelet&#39;, 199, &#39;https://res.cloudinary.com/t8kzckg2/image/upload/v1797413989/images_3.jpg&#39;, this)" class="inline-flex items-center justify-center px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+                <span data-design-text-token="label-md">Add</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3-Category Showcase Strip -->
+      <section class="max-w-7xl mx-auto px-gutter-md md:px-page-margin pb-gutter-xl md:pb-section">
+        <div class="flex items-baseline justify-between gap-gutter-md mb-gutter-lg">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Shop by Category</h2>
+          <a href="../product-list/ProductList.html" class="font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">View all 10 pieces</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- COMPONENT: card-interactive -->
+          <a href="../product-list/ProductList.html?cat=Bracelet" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-lg flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:border-light-primary hover:bg-light-surface-container-lowest">
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://res.cloudinary.com/t8kzckg2/image/upload/v1797414030/jrvxr_512.webp" alt="Bracelets" class="w-16 h-16 rounded object-cover border border-light-outline-variant bg-light-surface-container-lowest">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Bracelets</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">3 pieces · Offer ₹199</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">arrow_forward</span>
+          </a>
+
+          <!-- COMPONENT: card-interactive -->
+          <a href="../product-list/ProductList.html?cat=Chain" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-lg flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:border-light-primary hover:bg-light-surface-container-lowest">
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://res.cloudinary.com/t8kzckg2/image/upload/v1797413129/exmW57Y_yxMXKLFJ6jreczBTkPRvMitHtpI2sQQaXerk4U2Liwvw6UQsln1WDAMi8tEypBBlg7HURYdLMquEoiBDAr1fBNmr3UBPrcjSYuLqkiubU04mjk2Y3kZNLsxn1MjEk6MXCrso6RdFyUNWxShZjIEf84AjYpJo33_cmZWGglcj-VkO_T3965JPHnfH.jpg" alt="Chains" class="w-16 h-16 rounded object-cover border border-light-outline-variant bg-light-surface-container-lowest">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Chains</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">3 pieces · Offer ₹449</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">arrow_forward</span>
+          </a>
+
+          <!-- COMPONENT: card-interactive -->
+          <a href="../product-list/ProductList.html?cat=Ring" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full rounded-md border border-light-outline-variant bg-light-surface-container-low p-gutter-lg flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:border-light-primary hover:bg-light-surface-container-lowest">
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://res.cloudinary.com/t8kzckg2/image/upload/v1797413208/v3bBA1fr149q0BkqTGvbDShB4BpOsVlID6Ai-KHIPGkSaa8n1ZzQql_OhSRUN1H7x6epdYCeZE4oH2B4tbiWoprzO_Lp-qpmvEDLwFPRc5J1qR9dph_byfZOTlCilUY6q7rw1J8shzyF8daEKWduEhEJZ5yf1Fz-UD3Y4QgqE_BVgT9UBxURisTIMMZ2JFru.jpg" alt="Rings" class="w-16 h-16 rounded object-cover border border-light-outline-variant bg-light-surface-container-lowest">
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Rings</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">4 pieces · Offer ₹599</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Curated Bestsellers 4-Card Row -->
+      <section class="max-w-7xl mx-auto px-gutter-md md:px-page-margin pb-gutter-xl md:pb-section">
+        <div class="flex items-baseline justify-between gap-gutter-md mb-gutter-lg">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Curated Bestsellers</h2>
+          <a href="../product-list/ProductList.html" class="font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">Explore catalog</a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <!-- ITM001 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden flex flex-col justify-between transition-colors duration-state-change ease-state-change hover:border-light-primary">
+            <div>
+              <div class="relative aspect-square bg-light-surface-container-low overflow-hidden">
+                <img src="https://res.cloudinary.com/t8kzckg2/image/upload/v1797413989/images_3.jpg" alt="Azure Cross Bracelet" class="w-full h-full object-cover">
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">Save 60%</span>
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">ITM001 · Bracelet</span>
+                  <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">18 left</span>
+                </div>
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Azure Cross Bracelet</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Cobalt blue charm</p>
+              </div>
+            </div>
+            <footer class="px-gutter-md pb-gutter-md pt-gutter-sm flex items-center justify-between gap-gutter-md">
+              <div class="flex items-baseline gap-gutter-sm tabular-nums">
+                <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">₹199</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant line-through" data-design-text-token="body-sm">₹499</span>
+              </div>
+              <button type="button" onclick="addToCart(&#39;ITM001&#39;, &#39;Azure Cross Bracelet&#39;, 199, &#39;https://res.cloudinary.com/t8kzckg2/image/upload/v1797413989/images_3.jpg&#39;, this)" class="inline-flex items-center justify-center px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+                <span data-design-text-token="label-lg">Add to Cart</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- ITM004 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden flex flex-col justify-between transition-colors duration-state-change ease-state-change hover:border-light-primary">
+            <div>
+              <div class="relative aspect-square bg-light-surface-container-low overflow-hidden">
+                <img src="https://res.cloudinary.com/t8kzckg2/image/upload/v1797413129/exmW57Y_yxMXKLFJ6jreczBTkPRvMitHtpI2sQQaXerk4U2Liwvw6UQsln1WDAMi8tEypBBlg7HURYdLMquEoiBDAr1fBNmr3UBPrcjSYuLqkiubU04mjk2Y3kZNLsxn1MjEk6MXCrso6RdFyUNWxShZjIEf84AjYpJo33_cmZWGglcj-VkO_T3965JPHnfH.jpg" alt="Figaro Chain" class="w-full h-full object-cover">
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">Save 36%</span>
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">ITM004 · Chain</span>
+                  <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">20 left</span>
+                </div>
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Figaro Chain</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Premium stainless steel silver Figaro link chain for men</p>
+              </div>
+            </div>
+            <footer class="px-gutter-md pb-gutter-md pt-gutter-sm flex items-center justify-between gap-gutter-md">
+              <div class="flex items-baseline gap-gutter-sm tabular-nums">
+                <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">₹449</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant line-through" data-design-text-token="body-sm">₹699</span>
+              </div>
+              <button type="button" onclick="addToCart(&#39;ITM004&#39;, &#39;Figaro Chain&#39;, 449, &#39;https://res.cloudinary.com/t8kzckg2/image/upload/v1797413129/exmW57Y_yxMXKLFJ6jreczBTkPRvMitHtpI2sQQaXerk4U2Liwvw6UQsln1WDAMi8tEypBBlg7HURYdLMquEoiBDAr1fBNmr3UBPrcjSYuLqkiubU04mjk2Y3kZNLsxn1MjEk6MXCrso6RdFyUNWxShZjIEf84AjYpJo33_cmZWGglcj-VkO_T3965JPHnfH.jpg&#39;, this)" class="inline-flex items-center justify-center px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+                <span data-design-text-token="label-lg">Add to Cart</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- ITM007 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden flex flex-col justify-between transition-colors duration-state-change ease-state-change hover:border-light-primary">
+            <div>
+              <div class="relative aspect-square bg-light-surface-container-low overflow-hidden">
+                <img src="https://res.cloudinary.com/t8kzckg2/image/upload/v1797413208/v3bBA1fr149q0BkqTGvbDShB4BpOsVlID6Ai-KHIPGkSaa8n1ZzQql_OhSRUN1H7x6epdYCeZE4oH2B4tbiWoprzO_Lp-qpmvEDLwFPRc5J1qR9dph_byfZOTlCilUY6q7rw1J8shzyF8daEKWduEhEJZ5yf1Fz-UD3Y4QgqE_BVgT9UBxURisTIMMZ2JFru.jpg" alt="Dual Tone Geometric Ring" class="w-full h-full object-cover">
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">Save 20%</span>
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">ITM007 · Ring</span>
+                  <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">20 left</span>
+                </div>
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Dual Tone Geometric Ring</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Modern black and silver stainless steel ring</p>
+              </div>
+            </div>
+            <footer class="px-gutter-md pb-gutter-md pt-gutter-sm flex items-center justify-between gap-gutter-md">
+              <div class="flex items-baseline gap-gutter-sm tabular-nums">
+                <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">₹599</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant line-through" data-design-text-token="body-sm">₹749</span>
+              </div>
+              <button type="button" onclick="addToCart(&#39;ITM007&#39;, &#39;Dual Tone Geometric Ring&#39;, 599, &#39;https://res.cloudinary.com/t8kzckg2/image/upload/v1797413208/v3bBA1fr149q0BkqTGvbDShB4BpOsVlID6Ai-KHIPGkSaa8n1ZzQql_OhSRUN1H7x6epdYCeZE4oH2B4tbiWoprzO_Lp-qpmvEDLwFPRc5J1qR9dph_byfZOTlCilUY6q7rw1J8shzyF8daEKWduEhEJZ5yf1Fz-UD3Y4QgqE_BVgT9UBxURisTIMMZ2JFru.jpg&#39;, this)" class="inline-flex items-center justify-center px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+                <span data-design-text-token="label-lg">Add to Cart</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- ITM002 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest overflow-hidden flex flex-col justify-between transition-colors duration-state-change ease-state-change hover:border-light-primary">
+            <div>
+              <div class="relative aspect-square bg-light-surface-container-low overflow-hidden">
+                <img src="https://res.cloudinary.com/t8kzckg2/image/upload/v1797414030/jrvxr_512.webp" alt="Obsidian Croslink Bracelet" class="w-full h-full object-cover">
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md" data-design-text-token="label-md">Save 60%</span>
+              </div>
+              <div class="p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">ITM002 · Bracelet</span>
+                  <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">20 left</span>
+                </div>
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Obsidian Croslink Bracelet</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Midnight Chrome Edition</p>
+              </div>
+            </div>
+            <footer class="px-gutter-md pb-gutter-md pt-gutter-sm flex items-center justify-between gap-gutter-md">
+              <div class="flex items-baseline gap-gutter-sm tabular-nums">
+                <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">₹199</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant line-through" data-design-text-token="body-sm">₹499</span>
+              </div>
+              <button type="button" onclick="addToCart(&#39;ITM002&#39;, &#39;Obsidian Croslink Bracelet&#39;, 199, &#39;https://res.cloudinary.com/t8kzckg2/image/upload/v1797414030/jrvxr_512.webp&#39;, this)" class="inline-flex items-center justify-center px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+                <span data-design-text-token="label-lg">Add to Cart</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Craft & Shipping Promise Strip -->
+      <section class="border-t border-light-outline-variant bg-light-surface-container-low">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">316L Stainless Steel</h3>
+                <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">verified</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Sweat-proof, non-tarnishing finishes built for everyday wear across humid climates.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Direct Offer Pricing</h3>
+                <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">local_offer</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Transparent MRP vs offer pricing on every piece, starting at ₹199.</p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <h3 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Fast Order Dispatch</h3>
+                <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">local_shipping</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Simple single-page order placement with instant Order ID tracking.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Veltro Metalworks</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Everyday stainless steel bracelets, chains, and rings.</span>
+        </div>
+        <div class="flex items-center gap-gutter-lg">
+          <a href="../home/Home.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-md">Home</a>
+          <a href="../product-list/ProductList.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-md">Shop All</a>
+          <a href="../cart/Cart.html" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface" data-design-text-token="label-md">Cart</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const DEFAULT_CART = [
+      { id: 'ITM001', name: 'Azure Cross Bracelet', price: 199, qty: 2, img: 'https://res.cloudinary.com/t8kzckg2/image/upload/v1797413989/images_3.jpg' },
+      { id: 'ITM004', name: 'Figaro Chain', price: 449, qty: 1, img: 'https://res.cloudinary.com/t8kzckg2/image/upload/v1797413129/exmW57Y_yxMXKLFJ6jreczBTkPRvMitHtpI2sQQaXerk4U2Liwvw6UQsln1WDAMi8tEypBBlg7HURYdLMquEoiBDAr1fBNmr3UBPrcjSYuLqkiubU04mjk2Y3kZNLsxn1MjEk6MXCrso6RdFyUNWxShZjIEf84AjYpJo33_cmZWGglcj-VkO_T3965JPHnfH.jpg' }
+    ];
+
+    function getCart() {
+      try {
+        const raw = localStorage.getItem('veltro_cart');
+        return raw ? JSON.parse(raw) : DEFAULT_CART;
+      } catch (e) {
+        return DEFAULT_CART;
+      }
+    }
+
+    function saveCart(cart) {
+      try {
+        localStorage.setItem('veltro_cart', JSON.stringify(cart));
+      } catch (e) {}
+    }
+
+    function updateNavCount() {
+      const cart = getCart();
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const badge = document.getElementById('nav-cart-count');
+      if (badge) badge.textContent = String(totalQty);
+    }
+
+    function addToCart(id, name, price, img, btn) {
+      const cart = getCart();
+      const existing = cart.find(i => i.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id, name, price, qty: 1, img });
+      }
+      saveCart(cart);
+      updateNavCount();
+      if (btn) {
+        const span = btn.querySelector('span');
+        const prev = span.textContent;
+        span.textContent = 'Added';
+        setTimeout(() => { span.textContent = prev; }, 1000);
+      }
+    }
+
+    updateNavCount();
+  </script>
+
+
+</body></html>
